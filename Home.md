@@ -469,39 +469,39 @@ Donde:
 3. Procedemos a editar cada uno de los campos presentes en nuestra fuente de datos asignando de manera correcta el tipo de datos que contienen. 
 4. Se crea un nuevo campo: salario_anual_COP, el cual contiene en su interior una función para calcular el valor en pesos de los salarios de los encuestados que se encuentran en otras monedas. Se realiza la siguiente implementación:
 
-<code>
+```python
 CASE WHEN Please indicate the currency = "USD" THEN What is your annual salary?* 4777
-  WHEN Please indicate the currency = "GBP" THEN What is your annual salary?* 4777 * 1.2058
-  WHEN Please indicate the currency = "CAD" THEN What is your annual salary?* 4777 * 0.74915
-  WHEN Please indicate the currency = "EUR" THEN What is your annual salary?* 4777 * 1.0687
-  WHEN Please indicate the currency = "AUD/NZD" THEN What is your annual salary?* 4777 * 0.69079
-  WHEN Please indicate the currency = "CHF" THEN What is your annual salary?* 4777 * 1.0816
-  WHEN Please indicate the currency = "ZAR" THEN What is your annual salary?* 4777 *  0.055867
-  WHEN Please indicate the currency = "ZAR" THEN What is your annual salary?* 4777 *  0.055867
-  WHEN Please indicate the currency = "SEK" THEN What is your annual salary?* 4777 * 0.095436
-  WHEN Please indicate the currency = "HKD" THEN What is your annual salary?* 4777 * 0.12727
-  WHEN Please indicate the currency = "JPY" THEN What is your annual salary?* 4777 * 0.0076082
-  WHEN Please indicate the currency = "Other" AND If "Other," please indicate the currency here: = "USD" THEN What is your annual salary?* 4777
-  ELSE What is your annual salary?
+	WHEN Please indicate the currency = "GBP" THEN What is your annual salary?* 4777 * 1.2058
+	WHEN Please indicate the currency = "CAD" THEN What is your annual salary?* 4777 * 0.74915
+	WHEN Please indicate the currency = "EUR" THEN What is your annual salary?* 4777 * 1.0687
+	WHEN Please indicate the currency = "AUD/NZD" THEN What is your annual salary?* 4777 * 0.69079
+	WHEN Please indicate the currency = "CHF" THEN What is your annual salary?* 4777 * 1.0816
+	WHEN Please indicate the currency = "ZAR" THEN What is your annual salary?* 4777 *  0.055867
+	WHEN Please indicate the currency = "ZAR" THEN What is your annual salary?* 4777 *  0.055867
+	WHEN Please indicate the currency = "SEK" THEN What is your annual salary?* 4777 * 0.095436
+	WHEN Please indicate the currency = "HKD" THEN What is your annual salary?* 4777 * 0.12727
+	WHEN Please indicate the currency = "JPY" THEN What is your annual salary?* 4777 * 0.0076082
+	WHEN Please indicate the currency = "Other" AND If "Other," please indicate the currency here: = "USD" THEN What is your annual salary?* 4777
+	ELSE What is your annual salary?
 END
-</code>
+```
 
 En esta se tiene la TRM del día 10 de febrero de 2023 correspondiente a 4.777 x el respectivo factor de conversión de acuerdo a los valores extraídos manualmente de (valores extraídos manualmente de [Xe Live Exchange Rates](https://www.xe.com/currencyconverter/))  
 5. Se implementa un nuevo campo para calcular las compensaciones anuales en pesos colombianos, la cual sigue la misma codificacion:
 
 ```python
-	CASE WHEN Please indicate the currency = "USD" THEN How much additional monetary compensation do you get* 4777
-		WHEN Please indicate the currency = "GBP" THEN How much additional monetary compensation do you get* 4777 * 1.2058
-		WHEN Please indicate the currency = "CAD" THEN How much additional monetary compensation do you get* 4777 * 0.74915
-		WHEN Please indicate the currency = "EUR" THEN How much additional monetary compensation do you get* 4777 * 1.0687
-		WHEN Please indicate the currency = "AUD/NZD" THEN How much additional monetary compensation do you get* 4777 * 0.69079
-		WHEN Please indicate the currency = "CHF" THEN How much additional monetary compensation do you get* 4777 * 1.0816
-		WHEN Please indicate the currency = "ZAR" THEN How much additional monetary compensation do you get* 4777 *  0.055867
-		WHEN Please indicate the currency = "ZAR" THEN How much additional monetary compensation do you get* 4777 *  0.055867
-		WHEN Please indicate the currency = "SEK" THEN How much additional monetary compensation do you get* 4777 * 0.095436
-		WHEN Please indicate the currency = "HKD" THEN How much additional monetary compensation do you get* 4777 * 0.12727
-		WHEN Please indicate the currency = "JPY" THEN How much additional monetary compensation do you get* 4777 * 0.0076082
-		WHEN Please indicate the currency = "Other" AND If "Other," please indicate the currency here: = "USD" THEN How much additional monetary compensation do you get* 4777
-		ELSE What is your annual salary?
-	END
+CASE WHEN Please indicate the currency = "USD" THEN How much additional monetary compensation do you get* 4777
+	WHEN Please indicate the currency = "GBP" THEN How much additional monetary compensation do you get* 4777 * 1.2058
+	WHEN Please indicate the currency = "CAD" THEN How much additional monetary compensation do you get* 4777 * 0.74915
+	WHEN Please indicate the currency = "EUR" THEN How much additional monetary compensation do you get* 4777 * 1.0687
+	WHEN Please indicate the currency = "AUD/NZD" THEN How much additional monetary compensation do you get* 4777 * 0.69079
+	WHEN Please indicate the currency = "CHF" THEN How much additional monetary compensation do you get* 4777 * 1.0816
+	WHEN Please indicate the currency = "ZAR" THEN How much additional monetary compensation do you get* 4777 *  0.055867
+	WHEN Please indicate the currency = "ZAR" THEN How much additional monetary compensation do you get* 4777 *  0.055867
+	WHEN Please indicate the currency = "SEK" THEN How much additional monetary compensation do you get* 4777 * 0.095436
+	WHEN Please indicate the currency = "HKD" THEN How much additional monetary compensation do you get* 4777 * 0.12727
+	WHEN Please indicate the currency = "JPY" THEN How much additional monetary compensation do you get* 4777 * 0.0076082
+	WHEN Please indicate the currency = "Other" AND If "Other," please indicate the currency here: = "USD" THEN How much additional monetary compensation do you get* 4777
+	ELSE What is your annual salary?
+END
 ```
