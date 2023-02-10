@@ -489,7 +489,7 @@ END
 En esta se tiene la TRM del día 10 de febrero de 2023 correspondiente a 4.777 x el respectivo factor de conversión de acuerdo a los valores extraídos manualmente de (valores extraídos manualmente de [Xe Live Exchange Rates](https://www.xe.com/currencyconverter/))  
 5. Se implementa un nuevo campo para calcular las compensaciones anuales en pesos colombianos, la cual sigue la misma codificacion:
 
-<code>
+```python
 	CASE WHEN Please indicate the currency = "USD" THEN How much additional monetary compensation do you get* 4777
 		WHEN Please indicate the currency = "GBP" THEN How much additional monetary compensation do you get* 4777 * 1.2058
 		WHEN Please indicate the currency = "CAD" THEN How much additional monetary compensation do you get* 4777 * 0.74915
@@ -503,4 +503,5 @@ En esta se tiene la TRM del día 10 de febrero de 2023 correspondiente a 4.777 x
 		WHEN Please indicate the currency = "JPY" THEN How much additional monetary compensation do you get* 4777 * 0.0076082
 		WHEN Please indicate the currency = "Other" AND If "Other," please indicate the currency here: = "USD" THEN How much additional monetary compensation do you get* 4777
 		ELSE What is your annual salary?
-	END</code>
+	END
+```
