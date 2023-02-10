@@ -295,360 +295,126 @@ NA
 </details>
 
 #### How many years of professional work experience do you have overall?
-#### How many years of professional work experience do you have in your field?
-#### What is your highest level of education completed?
-#### What is your gender?
-#### What is your race? 
-
-#### Documentación del modelo
-
 <details>
- <summary><code>POST</code> <code><b>/</b></code> <code>(overwrites all in-memory stub and/or proxy-config)</code></summary>
+ <summary>Indica cuántos años de experiencia laboral profesional tiene en general el encuestado.</summary>
 
 ##### Naturaleza
+> Texto
 
-> | name      |  type     | data type               | description                                                           |
-> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
-> | None      |  required | object (JSON or YAML)   | N/A  |
+##### Estadísticas
 
+> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | 27935|  8| 11 - 20 years| 9597|
 
-##### Responses
-
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `201`         | `text/plain;charset=UTF-8`        | `Configuration created successfully`                                |
-> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
-> | `405`         | `text/html;charset=utf-8`         | None                                                                |
-
-##### Example cURL
-
-> ```javascript
->  curl -X POST -H "Content-Type: application/json" --data @post.json http://localhost:8889/
-> ```
+#### Valores únicos
+* 5-7 years
+* 8 - 10 years
+* 2 - 4 years
+* 21 - 30 years
+* 11 - 20 years
+* 1 year or less
+* 41 years or more
+* 31 - 40 years
 
 </details>
 
-------------------------------------------------------------------------------------------
-
-#### Listing existing stubs & proxy configs as YAML string
-
+#### How many years of professional work experience do you have in your field?
 <details>
- <summary><code>GET</code> <code><b>/</b></code> <code>(gets all in-memory stub & proxy configs)</code></summary>
+ <summary>Cuantos anos de experiencia profesional se tienen en su campo.</summary>
 
-##### Parameters
+##### Naturaleza
+> Texto
 
-> None
+##### Estadísticas
 
-##### Responses
+> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | 27935|  8| 11 - 20 years| 6524|
 
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | `text/plain;charset=UTF-8`        | YAML string                                                         |
-
-##### Example cURL
-
-> ```javascript
->  curl -X GET -H "Content-Type: application/json" http://localhost:8889/
-> ```
+#### Valores únicos
+* 5-7 years
+* 8 - 10 years
+* 2 - 4 years
+* 21 - 30 years
+* 11 - 20 years
+* 1 year or less
+* 41 years or more
+* 31 - 40 years
 
 </details>
 
+#### What is your highest level of education completed?
 <details>
- <summary><code>GET</code> <code><b>/{stub_numeric_id}</b></code> <code>(gets stub by its resource-id-{stub_numeric_id} in the YAML config)</code></summary>
+ <summary>Ultimo nivel de educación completado.</summary>
 
-##### Parameters
+##### Naturaleza
+> Texto
 
-> | name              |  type     | data type      | description                         |
-> |-------------------|-----------|----------------|-------------------------------------|
-> | `stub_numeric_id` |  required | int ($int64)   | The specific stub numeric id        |
+##### Estadísticas
 
-##### Responses
+> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | 27722|  6| College degree| 13460|
 
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | `text/plain;charset=UTF-8`        | YAML string                                                         |
-> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
-
-##### Example cURL
-
-> ```javascript
->  curl -X GET -H "Content-Type: application/json" http://localhost:8889/0
-> ```
+#### Valores únicos
+* Master's degree
+* College degree
+* PhD
+* Some college
+* High School
+* Professional degree (MD, JD, etc.)
 
 </details>
 
+#### What is your gender?
 <details>
-  <summary><code>GET</code> <code><b>/{uuid}</b></code> <code>(gets stub by its defined uuid property)</code></summary>
+ <summary>Genero del encuestado.</summary>
 
-##### Parameters
+##### Naturaleza
+> Texto
 
-> | name   |  type      | data type      | description                                          |
-> |--------|------------|----------------|------------------------------------------------------|
-> | `uuid` |  required  | string         | The specific stub unique idendifier                  |
+##### Estadísticas
 
-##### Responses
+> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | 27769|  5| Woman| 21312|
 
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | `text/plain;charset=UTF-8`        | YAML string                                                         |
-> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
-
-##### Example cURL
-
-> ```javascript
->  curl -X GET -H "Content-Type: application/json" http://localhost:8889/some-unique-uuid-string
-> ```
+#### Valores únicos
+* Woman
+* Non-binary 
+* Man
+* Other or prefer not to answer
+* Prefer not to answer
 
 </details>
 
-
+#### What is your race? 
 <details>
-  <summary><code>GET</code> <code><b>/proxy-config/default</b></code> <code>(gets <b>default</b> proxy-config)</code></summary>
-
-##### Parameters
-
-> None
-
-##### Responses
-
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | `text/plain;charset=UTF-8`        | YAML string                                                         |
-> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
-
-##### Example cURL
-
-> ```javascript
->  curl -X GET -H "Content-Type: application/json" http://localhost:8889/proxy-config/default
-> ```
-
-</details>
-
-
-<details>
-  <summary><code>GET</code> <code><b>/proxy-config/{uuid}</b></code> <code>(gets proxy config by its uuid property)</code></summary>
-
-##### Parameters
-
-> | name   |  type      | data type      | description                                                  |
-> |--------|------------|----------------|--------------------------------------------------------------|
-> | `uuid` |  required  | string         | The specific proxy config unique idendifier                  |
-
-##### Responses
-
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | `text/plain;charset=UTF-8`        | YAML string                                                         |
-> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
-
-##### Example cURL
-
-> ```javascript
->  curl -X GET -H "Content-Type: application/json" http://localhost:8889/proxy-config/some-unique-uuid-string
-> ```
-
-</details>
-
-------------------------------------------------------------------------------------------
-
-
-#### Updating existing stubs & proxy configs
-
-<details>
-  <summary><code>PUT</code> <code><b>/{stub_numeric_id}</b></code> <code>(updates stub by its resource-id-{stub_numeric_id} in the config)</code></summary>
-
-##### Parameters
-
-> | name              |  type     | data type      | description                         |
-> |-------------------|-----------|----------------|-------------------------------------|
-> | `stub_numeric_id` |  required | int ($int64)   | The specific stub numeric id        |
-
-##### Responses
-
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `201`         | `text/plain;charset=UTF-8`        | `Stub request index#<stub_numeric_id> updated successfully"`        |
-> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
-> | `405`         | `text/html;charset=utf-8`         | None                                                                |
-
-##### Example cURL
-
-> ```javascript
->  curl -X PUT -H "Content-Type: application/json" --data @put.json http://localhost:8889/0
-> ```
-
-</details>
-
-<details>
-  <summary><code>PUT</code> <code><b>/{uuid}</b></code> <code>(updates stub by its defined uuid property)</code></summary>
-
-##### Parameters
-
-> | name   |  type      | data type      | description                                          |
-> |--------|------------|----------------|------------------------------------------------------|
-> | `uuid` |  required  | string         | The specific stub unique idendifier                  |
-
-##### Responses
-
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `201`         | `text/plain;charset=UTF-8`        | `Stub request uuid#<uuid> updated successfully`                     |
-> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
-> | `405`         | `text/html;charset=utf-8`         | None                                                                |
-
-##### Example cURL
-
-> ```javascript
->  curl -X PUT -H "Content-Type: application/json" --data @put.json http://localhost:8889/some-unique-uuid-string
-> ```
-
-</details>
-
-<details>
-  <summary><code>PUT</code> <code><b>/proxy-config/default</b></code> <code>(updates <b>default</b> proxy-config)</code></summary>
-
-##### Parameters
-
-> None
-
-##### Responses
-
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `201`         | `text/plain;charset=UTF-8`        | `Proxy config uuid#default updated successfully`                    |
-> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
-> | `405`         | `text/html;charset=utf-8`         | None                                                                |
-
-##### Example cURL
-
-> ```javascript
->  curl -X PUT -H "Content-Type: application/json" --data @put.json http://localhost:8889/proxy-config/default
-> ```
-
-</details>
-
-<details>
-  <summary><code>PUT</code> <code><b>/proxy-config/{uuid}</b></code> <code>(updates proxy-config by its uuid property)</code></summary>
-
-##### Parameters
-
-> | name   |  type      | data type      | description                                                  |
-> |--------|------------|----------------|--------------------------------------------------------------|
-> | `uuid` |  required  | string         | The specific proxy config unique idendifier                  |
-
-##### Responses
-
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `201`         | `text/plain;charset=UTF-8`        | `Proxy config uuid#<uuid> updated successfully`                     |
-> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
-> | `405`         | `text/html;charset=utf-8`         | None                                                                |
-
-##### Example cURL
-
-> ```javascript
->  curl -X PUT -H "Content-Type: application/json" --data @put.json http://localhost:8889/proxy-config/some-unique-uuid-string
-> ```
-
-</details>
-
-------------------------------------------------------------------------------------------
-
-#### Deleting existing stubs & proxy configs
-
-<details>
-  <summary><code>DELETE</code> <code><b>/</b></code> <code>(deletes all in-memory stub & proxy configs)</code></summary>
-
-##### Parameters
-
-> None
-
-##### Responses
-
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | `text/plain;charset=UTF-8`        | `All in-memory YAML config was deleted successfully`                |
-
-##### Example cURL
-
-> ```javascript
->  curl -X DELETE -H "Content-Type: application/json" http://localhost:8889/
-> ```
-
-</details>
-
-<details>
-  <summary><code>DELETE</code> <code><b>/{stub_numeric_id}</b></code> <code>(deletes stub by its resource-id-{stub_numeric_id} in the config)</code></summary>
-
-##### Parameters
-
-> | name              |  type     | data type      | description                         |
-> |-------------------|-----------|----------------|-------------------------------------|
-> | `stub_numeric_id` |  required | int ($int64)   | The specific stub numeric id        |
-
-##### Responses
-
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | `text/plain;charset=UTF-8`        | `Stub request index#<stub_numeric_id> deleted successfully`         |
-> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
-
-##### Example cURL
-
-> ```javascript
->  curl -X DELETE -H "Content-Type: application/json" http://localhost:8889/0
-> ```
-
-</details>
-
-
-<details>
-  <summary><code>DELETE</code> <code><b>/{uuid}</b></code> <code>(updates stub by its defined uuid property)</code></summary>
-
-##### Parameters
-
-> | name   |  type      | data type      | description                                          |
-> |--------|------------|----------------|------------------------------------------------------|
-> | `uuid` |  required  | string         | The specific stub unique idendifier                  |
-
-
-##### Responses
-
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | `text/plain;charset=UTF-8`        | `Stub request uuid#<uuid> deleted successfully`                     |
-> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
-
-##### Example cURL
-
-> ```javascript
->  curl -X DELETE -H "Content-Type: application/json" http://localhost:8889/some-unique-uuid-string
-> ```
-
-</details>
-
-
-<details>
-  <summary><code>DELETE</code> <code><b>/proxy-config/{uuid}</b></code> <code>(deletes proxy-config by its uuid property)</code></summary>
-
-##### Parameters
-
-> | name   |  type      | data type      | description                                                  |
-> |--------|------------|----------------|--------------------------------------------------------------|
-> | `uuid` |  required  | string         | The specific proxy config unique idendifier                  |
-
-##### Responses
-
-> | http code     | content-type                      | response                                                            |
-> |---------------|-----------------------------------|---------------------------------------------------------------------|
-> | `200`         | `text/plain;charset=UTF-8`        | `Proxy config uuid#<uuid> deleted successfully`                     |
-> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
-
-##### Example cURL
-
-> ```javascript
->  curl -X DELETE -H "Content-Type: application/json" http://localhost:8889/proxy-config/some-unique-uuid-string
-> ```
+ <summary>Indique su raza.</summary>
+
+##### Naturaleza
+> Texto
+
+##### Estadísticas
+
+> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | 27767|  48| White| 23150|
+
+#### Valores únicos
+* Asian or Asian American
+* Black or African American
+* Another option not listed here or prefer not to answer
+* Hispanic, Latino, or Spanish origin
+* Hispanic, Latino, or Spanish origin, White
+* Asian or Asian American, White
+* Black or African American, White
+* Middle Eastern or Northern African, White
+* Middle Eastern or Northern African
+* Native American or Alaska Native, White
+* White, Another option not listed here or prefer not to answer
+* Native American or Alaska Native
 
 </details>
 
