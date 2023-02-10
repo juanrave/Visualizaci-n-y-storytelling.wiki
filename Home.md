@@ -1,3 +1,13 @@
+
+<div>
+  <iframe id="inlineFrameExample"
+      title="Inline Frame Example"
+      width="300"
+      height="200"
+      src="https://lookerstudio.google.com/u/0/reporting/b73f0f98-4130-4e60-a1af-b3c3ae1fd532/page/0QZED">
+  </iframe>
+</div>
+
 ## Create beautiful REST API docs authored in Markdown
 
 - Adopted from: https://stubby4j.com/docs/admin_portal.html
