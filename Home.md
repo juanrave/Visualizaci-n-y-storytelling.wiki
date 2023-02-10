@@ -7,7 +7,7 @@
 
 ------------------------------------------------------------------------------------------
 
-#### Creating new/overwriting existing stubs & proxy configs
+#### Documentación del modelo
 
 <details>
  <summary><code>POST</code> <code><b>/</b></code> <code>(overwrites all in-memory stub and/or proxy-config)</code></summary>
