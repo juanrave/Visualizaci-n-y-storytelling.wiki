@@ -6,13 +6,49 @@
 - Inspired by Swagger API docs style & structure: https://petstore.swagger.io/#/pet
 
 ------------------------------------------------------------------------------------------
+|index|How old are you?|What industry do you work in?|Job title|If your job title needs additional context, please clarify here:|Please indicate the currency|If &quot;Other,&quot; please indicate the currency here: |If your income needs additional context, please provide it here:|What country do you work in?|If you&\#39;re in the U\.S\., what state do you work in?|What city do you work in?|How many years of professional work experience do you have overall?|How many years of professional work experience do you have in your field?|What is your highest level of education completed?|What is your gender?|What is your race? \(Choose all that apply\.\)|What country do you work in?\_clean|
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|count|27935|27863|27935|7231|27935|197|3034|27935|22956|27860|27935|27935|27722|27769|27767|27935|
+|unique|7|1209|14285|6970|11|114|2971|368|131|4797|8|8|6|5|48|114|
+|top|25-34|Computing or Tech|Software Engineer|Fundraising|USD|USD|Hourly|United States|California|Boston|11 - 20 years|11 - 20 years|College degree|Woman|White|United States|
+|freq|12603|4670|286|20|23278|11|4|8958|2601|771|9597|6524|13460|21312|23150|22973|
+
+|index|What is your annual salary?|How much additional monetary compensation do you get|
+|---|---|---|
+|count|27935\.0|20684\.0|
+|mean|147316\.8068015035|18213\.88106749178|
+|std|5419927\.678917776|835704\.2308626402|
+|min|0\.0|0\.0|
+|25%|54000\.0|0\.0|
+|50%|75140\.0|2000\.0|
+|75%|110000\.0|10000\.0|
+|max|870000000\.0|120000000\.0|
+
+#### Timestamp
+#### How old are you?
+#### What industry do you work in?
+#### Job title
+#### If your job title needs additional context?
+#### What is your annual salary?
+#### How much additional monetary compensation do you get
+#### Please indicate the currency
+#### If "Other," please indicate the currency here: 
+#### If your income needs additional context
+#### What country do you work in?
+#### If you're in the U.S., what state do you work in?
+#### What city do you work in?
+#### How many years of professional work experience do you have overall?
+#### How many years of professional work experience do you have in your field?
+#### What is your highest level of education completed?
+#### What is your gender?
+#### What is your race? 
 
 #### Documentación del modelo
 
 <details>
  <summary><code>POST</code> <code><b>/</b></code> <code>(overwrites all in-memory stub and/or proxy-config)</code></summary>
 
-##### Parameters
+##### Naturaleza
 
 > | name      |  type     | data type               | description                                                           |
 > |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
