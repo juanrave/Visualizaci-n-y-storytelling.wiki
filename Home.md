@@ -1,12 +1,7 @@
 [![Visualizacion](https://user-images.githubusercontent.com/25982966/218177594-1741c71a-5a67-49de-9a7b-375f7ae34d9d.png)](https://lookerstudio.google.com/u/0/reporting/b73f0f98-4130-4e60-a1af-b3c3ae1fd532/page/0QZED)
 
-## Create beautiful REST API docs authored in Markdown
-
-- Adopted from: https://stubby4j.com/docs/admin_portal.html
-- Inspired by Swagger API docs style & structure: https://petstore.swagger.io/#/pet
-
-------------------------------------------------------------------------------------------
 ## Documentación del modelo de datos
+## 1. Variables en base de datos original
 #### How old are you?
 
 <details>
@@ -418,4 +413,17 @@ NA
 
 </details>
 
-------------------------------------------------------------------------------------------
+## 2. Variables luego de modeladas
+#### Salario anual (COP)
+#### Compensaciones (COP)
+
+## 3. Descripción paso a paso del proceso realizado para la limpieza de los datos
+
+Para estandarizar la columna "What country do you work in?" se realizo el uso de la librería **dataprep** y la función **clean_country** con los siguientes parámetros:
+<code>clean_country(data, "What country do you work in?", fuzzy_dist=2)</code>
+
+el primero argumento corresponde al dataset
+el segundo argumento corresponde a la columna dentro del dataset a limpiar
+name’: country name (‘United States’)
+
+fuzzy_dist: Distancia de edicion maxima
