@@ -414,16 +414,52 @@ NA
 </details>
 
 ## 2. Variables luego de modeladas
+#### What country do you work in?_clean
+<details>
+ <summary>Corresponde a la columna Pais luego de realizar una validación y estandarizan.</summary>
+</details>
+
 #### Salario anual (COP)
+<details>
+ <summary>Corresponde al salario anual del encuestado en pesos colombianos.</summary>
+
+##### Naturaleza
+> Numérico
+
+##### Estadísticas
+
+> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | 27935     |  7              | 25-34           | 12603  |
+
+#### Valores únicos
+NA
+
+</details>
+
 #### Compensaciones (COP)
+<details>
+ <summary>Corresponde a las compensaciones adicionales que recibe el encuestado como bonos, primas, bonificaciones, etc.</summary>
+
+##### Naturaleza
+> Numérico
+
+##### Estadísticas
+
+> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | 27935     |  7              | 25-34           | 12603  |
+
+#### Valores únicos
+NA
+
+</details>
 
 ## 3. Descripción paso a paso del proceso realizado para la limpieza de los datos
-
-Para estandarizar la columna "What country do you work in?" se realizo el uso de la librería **dataprep** y la función **clean_country** con los siguientes parámetros:
+1. Se procede a estandarizar la columna "What country do you work in?" a traves de la librería **dataprep** y la función **clean_country** con la siguiente instruccion:
 <code>clean_country(data, "What country do you work in?", fuzzy_dist=2)</code>
 
-el primero argumento corresponde al dataset
-el segundo argumento corresponde a la columna dentro del dataset a limpiar
-name’: country name (‘United States’)
-
-fuzzy_dist: Distancia de edicion maxima
+Donde:
+data : corresponde al dataset
+"What country do you work in?" corresponde a la columna dentro del dataset a limpiar, en este caso Pais
+fuzzy_dist: distancia de edicion maxima
