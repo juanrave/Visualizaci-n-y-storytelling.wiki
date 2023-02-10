@@ -1,259 +1,360 @@
-# Pandoc document template
+## Create beautiful REST API docs authored in Markdown
 
-## Description
+- Adopted from: https://stubby4j.com/docs/admin_portal.html
+- Inspired by Swagger API docs style & structure: https://petstore.swagger.io/#/pet
 
-This repository contains a simple template for building
-[Pandoc](http://pandoc.org/) documents; Pandoc is a suite of tools to compile
-markdown files into readable files (PDF, EPUB, HTML...).
+------------------------------------------------------------------------------------------
 
-## Usage
+#### Creating new/overwriting existing stubs & proxy configs
 
-### Installing
+<details>
+ <summary><code>POST</code> <code><b>/</b></code> <code>(overwrites all in-memory stub and/or proxy-config)</code></summary>
 
-In order to use this makefile you will need to make sure that the following
-dependencies are installed on your system:
-  - GNU make
-  - Pandoc
-  - LuaLaTeX
-  - DejaVu Sans fonts
+##### Parameters
 
-### Folder structure
+> | name      |  type     | data type               | description                                                           |
+> |-----------|-----------|-------------------------|-----------------------------------------------------------------------|
+> | None      |  required | object (JSON or YAML)   | N/A  |
 
-Here's a folder structure for a Pandoc document:
 
-```
-my-document/     # Root directory.
-|- build/        # Folder used to store builded (output) files.
-|- src/          # Markdowns files; one for each chapter.
-|- images/       # Images folder.
-|- metadata.yml  # Metadata content (title, author...).
-|- Makefile      # Makefile used for building our documents.
-```
+##### Responses
 
-### Setup generic data
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `201`         | `text/plain;charset=UTF-8`        | `Configuration created successfully`                                |
+> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
+> | `405`         | `text/html;charset=utf-8`         | None                                                                |
 
-Edit the *metadata.yml* file to set configuration data:
+##### Example cURL
 
-```yml
----
-title: My document title
-author: Ralph Huwiler
-rights:  Creative Commons Attribution 4.0 International
-language: en-US
-tags: [document, my-document, etc]
-abstract: |
-  Your summary text.
----
-```
+> ```javascript
+>  curl -X POST -H "Content-Type: application/json" --data @post.json http://localhost:8889/
+> ```
 
-You can find the list of all available keys on [this
-page](http://pandoc.org/MANUAL.html#extension-yaml_metadata_block).
+</details>
 
-### Creating chapters
+------------------------------------------------------------------------------------------
 
-Creating a new chapter is as simple as creating a new markdown file in the
-*src/* folder; you'll end up with something like this:
+#### Listing existing stubs & proxy configs as YAML string
 
-```
-src/01-introduction.md
-src/02-installation.md
-src/03-usage.md
-src/04-references.md
-```
+<details>
+ <summary><code>GET</code> <code><b>/</b></code> <code>(gets all in-memory stub & proxy configs)</code></summary>
 
-Pandoc and Make will join them automatically ordered by name; that's why the
-numeric prefixes are being used.
+##### Parameters
 
-All you need to specify for each chapter at least one title:
+> None
 
-```md
-# Introduction
+##### Responses
 
-This is the first paragraph of the introduction chapter.
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `200`         | `text/plain;charset=UTF-8`        | YAML string                                                         |
 
-## First
+##### Example cURL
 
-This is the first subsection.
+> ```javascript
+>  curl -X GET -H "Content-Type: application/json" http://localhost:8889/
+> ```
 
-## Second
+</details>
 
-This is the second subsection.
-```
+<details>
+ <summary><code>GET</code> <code><b>/{stub_numeric_id}</b></code> <code>(gets stub by its resource-id-{stub_numeric_id} in the YAML config)</code></summary>
 
-Each title (*#*) will represent a chapter, while each subtitle (*##*) will
-represent a chapter's section. You can use as many levels of sections as
-markdown supports.
+##### Parameters
 
-#### Links between chapters
+> | name              |  type     | data type      | description                         |
+> |-------------------|-----------|----------------|-------------------------------------|
+> | `stub_numeric_id` |  required | int ($int64)   | The specific stub numeric id        |
 
-Anchor links can be used to link chapters within the document:
+##### Responses
 
-```md
-// src/01-introduction.md
-# Introduction
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `200`         | `text/plain;charset=UTF-8`        | YAML string                                                         |
+> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
 
-For more information, check the [Usage] chapter.
+##### Example cURL
 
-// src/02-installation.md
-# Usage
+> ```javascript
+>  curl -X GET -H "Content-Type: application/json" http://localhost:8889/0
+> ```
 
-...
-```
+</details>
 
-If you want to rename the reference, use this syntax:
+<details>
+  <summary><code>GET</code> <code><b>/{uuid}</b></code> <code>(gets stub by its defined uuid property)</code></summary>
 
-```md
-For more information, check [this](#usage) chapter.
-```
+##### Parameters
 
-Anchor names should be downcased, and spaces, colons, semicolons... should be
-replaced with hyphens. Instead of `Chapter title: A new era`, you have:
-`#chapter-title-a-new-era`.
+> | name   |  type      | data type      | description                                          |
+> |--------|------------|----------------|------------------------------------------------------|
+> | `uuid` |  required  | string         | The specific stub unique idendifier                  |
 
-#### Links between sections
+##### Responses
 
-It's the same as anchor links:
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `200`         | `text/plain;charset=UTF-8`        | YAML string                                                         |
+> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
 
-```md
-# Introduction
+##### Example cURL
 
-## First
+> ```javascript
+>  curl -X GET -H "Content-Type: application/json" http://localhost:8889/some-unique-uuid-string
+> ```
 
-For more information, check the [Second] section.
+</details>
 
-## Second
 
-...
-```
+<details>
+  <summary><code>GET</code> <code><b>/proxy-config/default</b></code> <code>(gets <b>default</b> proxy-config)</code></summary>
 
-Or, with al alternative name:
+##### Parameters
 
-```md
-For more information, check [this](#second) section.
-```
+> None
 
-### Inserting objects
+##### Responses
 
-Text. That's cool. What about images and tables?
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `200`         | `text/plain;charset=UTF-8`        | YAML string                                                         |
+> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
 
-#### Insert an image
+##### Example cURL
 
-Use Markdown syntax to insert an image with a caption:
+> ```javascript
+>  curl -X GET -H "Content-Type: application/json" http://localhost:8889/proxy-config/default
+> ```
 
-```md
-![A cool seagull.](images/seagull.png)
-```
+</details>
 
-Pandoc will automatically convert the image into a figure (image + caption).
 
-If you want to resize the image, you may use this syntax, available in Pandoc
-1.16:
+<details>
+  <summary><code>GET</code> <code><b>/proxy-config/{uuid}</b></code> <code>(gets proxy config by its uuid property)</code></summary>
 
-```md
-![A cool seagull.](images/seagull.png){ width=50% height=50% }
-```
+##### Parameters
 
-Also, to reference an image, use LaTeX labels:
+> | name   |  type      | data type      | description                                                  |
+> |--------|------------|----------------|--------------------------------------------------------------|
+> | `uuid` |  required  | string         | The specific proxy config unique idendifier                  |
 
-```md
-Please, admire the gloriousnes of Figure \ref{seagull_image}.
+##### Responses
 
-![A cool seagull.\label{seagull_image}](images/seagull.png)
-```
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `200`         | `text/plain;charset=UTF-8`        | YAML string                                                         |
+> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
 
-#### Insert a table
+##### Example cURL
 
-Use markdown table, and use the `Table: <Your table description>` syntax to add
-a caption:
+> ```javascript
+>  curl -X GET -H "Content-Type: application/json" http://localhost:8889/proxy-config/some-unique-uuid-string
+> ```
 
-```md
-| Index | Name |
-| ----- | ---- |
-| 0     | AAA  |
-| 1     | BBB  |
-| ...   | ...  |
+</details>
 
-Table: This is an example table.
-```
+------------------------------------------------------------------------------------------
 
-If you want to reference a table, use LaTeX labels:
 
-```md
-Please, check Table /ref{example_table}.
+#### Updating existing stubs & proxy configs
 
-| Index | Name |
-| ----- | ---- |
-| 0     | AAA  |
-| 1     | BBB  |
-| ...   | ...  |
+<details>
+  <summary><code>PUT</code> <code><b>/{stub_numeric_id}</b></code> <code>(updates stub by its resource-id-{stub_numeric_id} in the config)</code></summary>
 
-Table: This is an example table.\label{example_table}
-```
+##### Parameters
 
-#### Insert an equation
+> | name              |  type     | data type      | description                         |
+> |-------------------|-----------|----------------|-------------------------------------|
+> | `stub_numeric_id` |  required | int ($int64)   | The specific stub numeric id        |
 
-Wrap a LaTeX math equation between `$` delimiters for inline (tiny) formulas:
+##### Responses
 
-```md
-This, $\mu = \sum_{i=0}^{N} \frac{x_i}{N}$, the mean equation, ...
-```
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `201`         | `text/plain;charset=UTF-8`        | `Stub request index#<stub_numeric_id> updated successfully"`        |
+> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
+> | `405`         | `text/html;charset=utf-8`         | None                                                                |
 
-Pandoc will transform them automatically into images using online services.
+##### Example cURL
 
-If you want to center the equation instead of inlining it, use double `$$`
-delimiters:
+> ```javascript
+>  curl -X PUT -H "Content-Type: application/json" --data @put.json http://localhost:8889/0
+> ```
 
-```md
-$$\mu = \sum_{i=0}^{N} \frac{x_i}{N}$$
-```
+</details>
 
-[Here](https://www.codecogs.com/latex/eqneditor.php)'s an online equation
-editor.
+<details>
+  <summary><code>PUT</code> <code><b>/{uuid}</b></code> <code>(updates stub by its defined uuid property)</code></summary>
 
-### Output
+##### Parameters
 
-This template uses *Makefile* to automatize the building process. Instead of
-using the *pandoc cli util*, we're going to use some *make* commands.
+> | name   |  type      | data type      | description                                          |
+> |--------|------------|----------------|------------------------------------------------------|
+> | `uuid` |  required  | string         | The specific stub unique idendifier                  |
 
-#### Export to PDF
+##### Responses
 
-Use this command:
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `201`         | `text/plain;charset=UTF-8`        | `Stub request uuid#<uuid> updated successfully`                     |
+> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
+> | `405`         | `text/html;charset=utf-8`         | None                                                                |
 
-```sh
-make pdf
-```
+##### Example cURL
 
-The generated file will be placed in *build/pdf*.
+> ```javascript
+>  curl -X PUT -H "Content-Type: application/json" --data @put.json http://localhost:8889/some-unique-uuid-string
+> ```
 
-Please, note that PDF file generation requires some extra dependencies (~ 800
-MB):
+</details>
 
-```sh
-sudo apt-get install texlive-latex-base texlive-fonts-recommended texlive-latex-extra 
-```
+<details>
+  <summary><code>PUT</code> <code><b>/proxy-config/default</b></code> <code>(updates <b>default</b> proxy-config)</code></summary>
 
-#### Export to EPUB
+##### Parameters
 
-Use this command:
+> None
 
-```sh
-make epub
-```
+##### Responses
 
-The generated file will be placed in *build/epub*.
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `201`         | `text/plain;charset=UTF-8`        | `Proxy config uuid#default updated successfully`                    |
+> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
+> | `405`         | `text/html;charset=utf-8`         | None                                                                |
 
-#### Export to HTML
+##### Example cURL
 
-Use this command:
+> ```javascript
+>  curl -X PUT -H "Content-Type: application/json" --data @put.json http://localhost:8889/proxy-config/default
+> ```
 
-```sh
-make html
-```
+</details>
 
-The generated file(s) will be placed in *build/html*.
+<details>
+  <summary><code>PUT</code> <code><b>/proxy-config/{uuid}</b></code> <code>(updates proxy-config by its uuid property)</code></summary>
 
-## References
+##### Parameters
 
-- [Pandoc](http://pandoc.org/)
-- [Pandoc Manual](http://pandoc.org/MANUAL.html)
-- [Wikipedia: Markdown](http://wikipedia.org/wiki/Markdown)
+> | name   |  type      | data type      | description                                                  |
+> |--------|------------|----------------|--------------------------------------------------------------|
+> | `uuid` |  required  | string         | The specific proxy config unique idendifier                  |
+
+##### Responses
+
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `201`         | `text/plain;charset=UTF-8`        | `Proxy config uuid#<uuid> updated successfully`                     |
+> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
+> | `405`         | `text/html;charset=utf-8`         | None                                                                |
+
+##### Example cURL
+
+> ```javascript
+>  curl -X PUT -H "Content-Type: application/json" --data @put.json http://localhost:8889/proxy-config/some-unique-uuid-string
+> ```
+
+</details>
+
+------------------------------------------------------------------------------------------
+
+#### Deleting existing stubs & proxy configs
+
+<details>
+  <summary><code>DELETE</code> <code><b>/</b></code> <code>(deletes all in-memory stub & proxy configs)</code></summary>
+
+##### Parameters
+
+> None
+
+##### Responses
+
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `200`         | `text/plain;charset=UTF-8`        | `All in-memory YAML config was deleted successfully`                |
+
+##### Example cURL
+
+> ```javascript
+>  curl -X DELETE -H "Content-Type: application/json" http://localhost:8889/
+> ```
+
+</details>
+
+<details>
+  <summary><code>DELETE</code> <code><b>/{stub_numeric_id}</b></code> <code>(deletes stub by its resource-id-{stub_numeric_id} in the config)</code></summary>
+
+##### Parameters
+
+> | name              |  type     | data type      | description                         |
+> |-------------------|-----------|----------------|-------------------------------------|
+> | `stub_numeric_id` |  required | int ($int64)   | The specific stub numeric id        |
+
+##### Responses
+
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `200`         | `text/plain;charset=UTF-8`        | `Stub request index#<stub_numeric_id> deleted successfully`         |
+> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
+
+##### Example cURL
+
+> ```javascript
+>  curl -X DELETE -H "Content-Type: application/json" http://localhost:8889/0
+> ```
+
+</details>
+
+
+<details>
+  <summary><code>DELETE</code> <code><b>/{uuid}</b></code> <code>(updates stub by its defined uuid property)</code></summary>
+
+##### Parameters
+
+> | name   |  type      | data type      | description                                          |
+> |--------|------------|----------------|------------------------------------------------------|
+> | `uuid` |  required  | string         | The specific stub unique idendifier                  |
+
+
+##### Responses
+
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `200`         | `text/plain;charset=UTF-8`        | `Stub request uuid#<uuid> deleted successfully`                     |
+> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
+
+##### Example cURL
+
+> ```javascript
+>  curl -X DELETE -H "Content-Type: application/json" http://localhost:8889/some-unique-uuid-string
+> ```
+
+</details>
+
+
+<details>
+  <summary><code>DELETE</code> <code><b>/proxy-config/{uuid}</b></code> <code>(deletes proxy-config by its uuid property)</code></summary>
+
+##### Parameters
+
+> | name   |  type      | data type      | description                                                  |
+> |--------|------------|----------------|--------------------------------------------------------------|
+> | `uuid` |  required  | string         | The specific proxy config unique idendifier                  |
+
+##### Responses
+
+> | http code     | content-type                      | response                                                            |
+> |---------------|-----------------------------------|---------------------------------------------------------------------|
+> | `200`         | `text/plain;charset=UTF-8`        | `Proxy config uuid#<uuid> deleted successfully`                     |
+> | `400`         | `application/json`                | `{"code":"400","message":"Bad Request"}`                            |
+
+##### Example cURL
+
+> ```javascript
+>  curl -X DELETE -H "Content-Type: application/json" http://localhost:8889/proxy-config/some-unique-uuid-string
+> ```
+
+</details>
+
+------------------------------------------------------------------------------------------
