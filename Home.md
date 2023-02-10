@@ -456,10 +456,58 @@ NA
 </details>
 
 ## 3. Descripción paso a paso del proceso realizado para la limpieza de los datos
-1. Se procede a estandarizar la columna "What country do you work in?" a traves de la librería **dataprep** y la función **clean_country** con la siguiente instruccion:
+1. Se procede a estandarizar la columna "What country do you work in?" a través de la librería **dataprep** y la función **clean_country** con la siguiente instrucción:
+
 <code>clean_country(data, "What country do you work in?", fuzzy_dist=2)</code>
 
 Donde:
-data : corresponde al dataset
-"What country do you work in?" corresponde a la columna dentro del dataset a limpiar, en este caso Pais
-fuzzy_dist: distancia de edicion maxima
+* data : corresponde al dataset
+* "What country do you work in?" corresponde a la columna dentro del dataset a limpiar, en este caso País
+* fuzzy_dist: distancia de edición máxima
+
+2. Se carga el archivo con los datos sobre la herramienta Looker Studio a traves de la opcion +Add data > Google Sheets > seleccionamos el archivo resultado del paso anterior y lo adicionamos a nuestro tablero.
+3. Procedemos a editar cada uno de los campos presentes en nuestra fuente de datos asignando de manera correcta el tipo de datos que contienen. 
+4. Se crea un nuevo campo: salario_anual_COP, el cual contiene en su interior una función para calcular el valor en pesos de los salarios de los encuestados que se encuentran en otras monedas. Se realiza la siguiente implementación:
+
+<code>
+``
+CASE WHEN Please indicate the currency = "USD" THEN What is your annual salary?* 4777
+  WHEN Please indicate the currency = "GBP" THEN What is your annual salary?* 4777 * 1.2058
+  WHEN Please indicate the currency = "CAD" THEN What is your annual salary?* 4777 * 0.74915
+  WHEN Please indicate the currency = "EUR" THEN What is your annual salary?* 4777 * 1.0687
+  WHEN Please indicate the currency = "AUD/NZD" THEN What is your annual salary?* 4777 * 0.69079
+  WHEN Please indicate the currency = "CHF" THEN What is your annual salary?* 4777 * 1.0816
+  WHEN Please indicate the currency = "ZAR" THEN What is your annual salary?* 4777 *  0.055867
+  WHEN Please indicate the currency = "ZAR" THEN What is your annual salary?* 4777 *  0.055867
+  WHEN Please indicate the currency = "SEK" THEN What is your annual salary?* 4777 * 0.095436
+  WHEN Please indicate the currency = "HKD" THEN What is your annual salary?* 4777 * 0.12727
+  WHEN Please indicate the currency = "JPY" THEN What is your annual salary?* 4777 * 0.0076082
+  WHEN Please indicate the currency = "Other" AND If "Other," please indicate the currency here: = "USD" THEN What is your annual salary?* 4777
+  ELSE What is your annual salary?
+END
+``
+</code>
+
+
+En esta se tiene la TRM del día 10 de febrero de 2023 correspondiente a 4.777 x el respectivo factor de conversión de acuerdo a los valores extraídos manualmente de (valores extraídos manualmente de [Xe Live Exchange Rates](https://www.xe.com/currencyconverter/))
+
+5. Se implementa un nuevo campo para calcular las compensaciones anuales en pesos colombianos, la cual sigue la misma codificacion:
+
+<code>
+``
+CASE WHEN Please indicate the currency = "USD" THEN How much additional monetary compensation do you get* 4777
+  WHEN Please indicate the currency = "GBP" THEN How much additional monetary compensation do you get* 4777 * 1.2058
+  WHEN Please indicate the currency = "CAD" THEN How much additional monetary compensation do you get* 4777 * 0.74915
+  WHEN Please indicate the currency = "EUR" THEN How much additional monetary compensation do you get* 4777 * 1.0687
+  WHEN Please indicate the currency = "AUD/NZD" THEN How much additional monetary compensation do you get* 4777 * 0.69079
+  WHEN Please indicate the currency = "CHF" THEN How much additional monetary compensation do you get* 4777 * 1.0816
+  WHEN Please indicate the currency = "ZAR" THEN How much additional monetary compensation do you get* 4777 *  0.055867
+  WHEN Please indicate the currency = "ZAR" THEN How much additional monetary compensation do you get* 4777 *  0.055867
+  WHEN Please indicate the currency = "SEK" THEN How much additional monetary compensation do you get* 4777 * 0.095436
+  WHEN Please indicate the currency = "HKD" THEN How much additional monetary compensation do you get* 4777 * 0.12727
+  WHEN Please indicate the currency = "JPY" THEN How much additional monetary compensation do you get* 4777 * 0.0076082
+  WHEN Please indicate the currency = "Other" AND If "Other," please indicate the currency here: = "USD" THEN How much additional monetary compensation do you get* 4777
+  ELSE What is your annual salary?
+ END
+``
+</code>
