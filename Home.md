@@ -6,37 +6,294 @@
 - Inspired by Swagger API docs style & structure: https://petstore.swagger.io/#/pet
 
 ------------------------------------------------------------------------------------------
-|index|How old are you?|What industry do you work in?|Job title|If your job title needs additional context, please clarify here:|Please indicate the currency|If &quot;Other,&quot; please indicate the currency here: |If your income needs additional context, please provide it here:|What country do you work in?|If you&\#39;re in the U\.S\., what state do you work in?|What city do you work in?|How many years of professional work experience do you have overall?|How many years of professional work experience do you have in your field?|What is your highest level of education completed?|What is your gender?|What is your race? \(Choose all that apply\.\)|What country do you work in?\_clean|
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-|count|27935|27863|27935|7231|27935|197|3034|27935|22956|27860|27935|27935|27722|27769|27767|27935|
-|unique|7|1209|14285|6970|11|114|2971|368|131|4797|8|8|6|5|48|114|
-|top|25-34|Computing or Tech|Software Engineer|Fundraising|USD|USD|Hourly|United States|California|Boston|11 - 20 years|11 - 20 years|College degree|Woman|White|United States|
-|freq|12603|4670|286|20|23278|11|4|8958|2601|771|9597|6524|13460|21312|23150|22973|
-
-|index|What is your annual salary?|How much additional monetary compensation do you get|
-|---|---|---|
-|count|27935\.0|20684\.0|
-|mean|147316\.8068015035|18213\.88106749178|
-|std|5419927\.678917776|835704\.2308626402|
-|min|0\.0|0\.0|
-|25%|54000\.0|0\.0|
-|50%|75140\.0|2000\.0|
-|75%|110000\.0|10000\.0|
-|max|870000000\.0|120000000\.0|
-
-#### Timestamp
+## Documentación del modelo de datos
 #### How old are you?
+
+<details>
+ <summary>Indica el rango de edades en el cual se encuentra el encuestado.</summary>
+
+##### Naturaleza
+> Texto
+
+##### Estadísticas
+
+> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | 27935     |  7              | 25-34           | 12603  |
+
+#### Valores únicos
+* 25-34
+* 45-54
+* 35-44
+* 18-24
+* 65 or over
+* 55-64
+* under 18
+
+</details>
+
 #### What industry do you work in?
+<details>
+ <summary>Corresponde al tipo de industria en la cual labora el encuestado.</summary>
+
+##### Naturaleza
+> Texto
+
+##### Estadísticas
+
+> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | 27863     |  1209           | Computing or Tech | 4670|
+
+#### Valores únicos (solo se presentan algunos)
+Education (Higher Education)
+Computing or Tech
+Accounting, Banking & Finance
+Environmental science
+User Experience Design
+Fast food
+
+</details>
+
 #### Job title
+<details>
+ <summary>Corresponde al cargo desempeñado.</summary>
+
+##### Naturaleza
+> Texto
+
+##### Estadísticas
+
+> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | 27935|  14285| Software Engineer | 286|
+
+#### Valores únicos
+NA
+
+</details>
+
 #### If your job title needs additional context?
+<details>
+ <summary>Indica si el cargo desempeñado requiere un contexto adicional.</summary>
+
+##### Naturaleza
+> Texto
+
+##### Estadísticas
+
+> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | 7231|  6970| Fundraising | 20|
+
+#### Valores únicos
+* High school
+* FT
+* Data developer/ETL Developer
+* I work for a museum and edit the labels that go up on the wall
+* In-house counsel and other duties at a corporation
+* I hold several different jobs throughout the year
+* working at summer camps, as a tutor, and in university orientation
+
+</details>
+
 #### What is your annual salary?
+<details>
+ <summary>Salario anual.</summary>
+
+##### Naturaleza
+> Numérico
+
+##### Estadísticas
+
+> | Cantidad  | Media           | Desviación estándar | Mínimo | Máximo                 |
+> |-----------|-----------------|---------------------|--------|------------------------|
+> | 27935     |  147316.8       | 5419928             | 0      | 870000000              |
+
+#### Valores únicos
+NA
+
+</details>
+
 #### How much additional monetary compensation do you get
+<details>
+ <summary>Compensaciones adicionales al cargo que desempeña, como bonos, primas, etc.</summary>
+
+##### Naturaleza
+> Numérico
+
+##### Estadísticas
+
+> | Cantidad  | Media           | Desviación estándar | Mínimo | Máximo                 |
+> |-----------|-----------------|---------------------|--------|------------------------|
+> | 20684     |  18213.88       | 835704.2            | 0      | 120000000              |
+
+#### Valores únicos
+NA
+
+</details>
+
 #### Please indicate the currency
+<details>
+ <summary>Corresponde al tipo de moneda en el cual es pagado el salario.</summary>
+
+##### Naturaleza
+> Texto
+
+##### Estadísticas
+
+> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | 27935|  11| USD| 23278 |
+
+#### Valores únicos
+* USD
+* GBP
+* CAD
+* EUR
+* AUD/NZD
+* Other
+* CHF
+* ZAR
+* SEK
+* HKD
+* JPY
+
+</details>
+
 #### If "Other," please indicate the currency here: 
+<details>
+ <summary>Si el tipo de pago no esta presente en los tipos de moneda anterior, se debe especificar la moneda.</summary>
+
+##### Naturaleza
+> Texto
+
+##### Estadísticas
+
+> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | 197|  114 | USD| 11|
+
+#### Valores únicos
+* INR
+* Peso Argentino
+* 76302.34
+* My bonus is based on performance up to 10% of salary
+* I work for an online state university, managing admissions data. Not direct tech support. 
+* 0.0
+* MYR
+* CHF
+* KWD
+
+</details>
+
 #### If your income needs additional context
+<details>
+ <summary>Si la información de los ingresos que percibe, requieren un contexto adicional.</summary>
+
+##### Naturaleza
+> Texto
+
+##### Estadísticas
+
+> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | 3034|  2971| Hourly| 4|
+
+#### Valores únicos
+* I work for a Charter School
+* Commission based 
+* ...
+* Includes London weighting
+* Very generous vacation policy
+* housing allowance
+
+</details>
+
 #### What country do you work in?
+<details>
+ <summary>Pais en el que trabaja.</summary>
+
+##### Naturaleza
+> Texto
+
+##### Estadísticas
+
+> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | 27935|  268| United States| 8958|
+
+#### Valores únicos
+* Japan
+* US Gov position
+* Csnada
+* United StaresNew zealand
+* Mainland China
+* I.S.
+* UK (Northern Ireland)
+* NZ
+* Hong Kong
+* Taiwan
+* Australia
+* The Netherlands
+* Cambodia
+
+</details>
+
 #### If you're in the U.S., what state do you work in?
+<details>
+ <summary>Si se encuentra ubicado en Estados Unidos, en que estado trabaja el encuestado.</summary>
+
+##### Naturaleza
+> Texto
+
+##### Estadísticas
+
+> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | 22956|  131| California| 2601|
+
+#### Valores únicos
+* Massachusetts
+* Tennessee
+* Wisconsin
+* South Carolina
+* New Hampshire
+* Arizona
+* Missouri
+* Florida
+* Pennsylvania
+* Michigan
+* Minnesota
+* Illinois
+* California
+* Georgia
+
+</details>
+
 #### What city do you work in?
+<details>
+ <summary>Ciudad donde labora.</summary>
+
+##### Naturaleza
+> Texto
+
+##### Estadísticas
+
+> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | 27860|  4797| Boston | 771 |
+
+#### Valores únicos
+* Boston
+* Cambridge
+* Chattanooga
+* Danvers
+* MA (North of Boston) 
+* Jersey CIty, bristol
+
+</details>
+
 #### How many years of professional work experience do you have overall?
 #### How many years of professional work experience do you have in your field?
 #### What is your highest level of education completed?
