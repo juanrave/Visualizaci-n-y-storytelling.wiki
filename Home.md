@@ -414,17 +414,17 @@ NA
 </details>
 
 ## 2. Variables luego de modeladas
-#### Country
+#### Pais
 <details>
- <summary>Corresponde a la columna País luego de realizar una validación y estandarizan en los nombres de los países.</summary>
+ <summary>Corresponde a la columna "What country do you work in?" de la fuente original, luego de realizar una validación y estandarizan en los nombres.</summary>
 </details>
 
-#### City
+#### Ciudad
 <details>
- <summary>Corresponde a la columna Ciudad luego de realizar una validación y estandarizan en los nombres de las ciudades.</summary>
+ <summary>Corresponde a la columna "What city do you work in?" de la cuenta original, luego de realizar una validación y estandarizan en los nombres.</summary>
 </details>
 
-#### Salario_anual (COP)
+#### Salario_anual
 <details>
  <summary>Corresponde al salario anual del encuestado en pesos colombianos.</summary>
 
@@ -432,15 +432,15 @@ NA
 > Numérico
 </details>
 
-#### Compensaciones (COP)
+#### Compensaciones
 <details>
- <summary>Corresponde a las compensaciones adicionales que recibe el encuestado como bonos, primas, bonificaciones, etc.</summary>
+ <summary>Corresponde a las compensaciones adicionales que recibe el encuestado como bonos, primas, bonificaciones, etc. en pesos colombianos</summary>
 
 ##### Naturaleza
 > Numérico
 </details>
 
-#### Salario_anual+Compensaciones
+#### Salario_anual_compensaciones
 <details>
  <summary>Corresponde al salario anual + las compensaciones del encuestado en pesos colombianos.</summary>
 
