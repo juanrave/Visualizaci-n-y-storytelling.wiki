@@ -414,9 +414,14 @@ NA
 </details>
 
 ## 2. Variables luego de modeladas
-#### What country do you work in?_clean
+#### Country
 <details>
- <summary>Corresponde a la columna Pais luego de realizar una validación y estandarizan.</summary>
+ <summary>Corresponde a la columna País luego de realizar una validación y estandarizan en los nombres de los países.</summary>
+</details>
+
+#### City
+<details>
+ <summary>Corresponde a la columna Ciudad luego de realizar una validación y estandarizan en los nombres de las ciudades con base a la información presente en la lista [cities-list/list.txt] (https://github.com/FinNLP/cities-list/blob/master/list.txt).</summary>
 </details>
 
 #### Salario anual (COP)
@@ -486,7 +491,7 @@ CASE WHEN Please indicate the currency = "USD" THEN What is your annual salary?*
 END
 ```
 
-En esta se tiene la TRM del día 10 de febrero de 2023 correspondiente a 4.777 x el respectivo factor de conversión de acuerdo a los valores extraídos manualmente de (valores extraídos manualmente de [Xe Live Exchange Rates](https://www.xe.com/currencyconverter/))  
+En esta se tiene la TRM del día 10 de febrero de 2023 correspondiente a 4.777 x el respectivo factor de conversión de acuerdo a los valores extraídos manualmente de (valores extraídos manualmente de [Xe Live Exchange Rates](https://www.xe.com/currencyconverter/)  
 5. Se implementa un nuevo campo para calcular las compensaciones anuales en pesos colombianos, la cual sigue la misma codificacion:
 
 ```python
