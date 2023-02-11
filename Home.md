@@ -386,7 +386,7 @@ NA
 
 #### What is your race? 
 <details>
- <summary>Indique su raza.</summary>
+ <summary>Indica la raza del encuestado.</summary>
 
 ##### Naturaleza
 > Texto
