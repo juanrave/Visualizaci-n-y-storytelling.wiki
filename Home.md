@@ -421,25 +421,15 @@ NA
 
 #### City
 <details>
- <summary>Corresponde a la columna Ciudad luego de realizar una validación y estandarizan en los nombres de las ciudades con base a la información presente en la lista [cities-list/list.txt] (https://github.com/FinNLP/cities-list/blob/master/list.txt).</summary>
+ <summary>Corresponde a la columna Ciudad luego de realizar una validación y estandarizan en los nombres de las ciudades.</summary>
 </details>
 
-#### Salario anual (COP)
+#### Salario_anual (COP)
 <details>
  <summary>Corresponde al salario anual del encuestado en pesos colombianos.</summary>
 
 ##### Naturaleza
 > Numérico
-
-##### Estadísticas
-
-> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
-> |-----------|-----------------|-----------------|--------------------------------|
-> | 27935     |  7              | 25-34           | 12603  |
-
-#### Valores únicos
-NA
-
 </details>
 
 #### Compensaciones (COP)
@@ -448,16 +438,14 @@ NA
 
 ##### Naturaleza
 > Numérico
+</details>
 
-##### Estadísticas
+#### Salario_anual+Compensaciones
+<details>
+ <summary>Corresponde al salario anual + las compensaciones del encuestado en pesos colombianos.</summary>
 
-> | Cantidad  |  Valores únicos | Valor mas común | Frecuencia del valor mas común |
-> |-----------|-----------------|-----------------|--------------------------------|
-> | 27935     |  7              | 25-34           | 12603  |
-
-#### Valores únicos
-NA
-
+##### Naturaleza
+> Numérico
 </details>
 
 ## 3. Descripción paso a paso del proceso realizado para la limpieza de los datos
@@ -491,7 +479,7 @@ CASE WHEN Please indicate the currency = "USD" THEN What is your annual salary?*
 END
 ```
 
-En esta se tiene la TRM del día 10 de febrero de 2023 correspondiente a 4.777 x el respectivo factor de conversión de acuerdo a los valores extraídos manualmente de (valores extraídos manualmente de [Xe Live Exchange Rates](https://www.xe.com/currencyconverter/)  
+En esta se tiene la TRM del día 10 de febrero de 2023 correspondiente a 4.777 x el respectivo factor de conversión de acuerdo a los valores extraídos manualmente de (valores extraídos manualmente de [Xe Live Exchange Rates](https://www.xe.com/currencyconverter/)) 
 5. Se implementa un nuevo campo para calcular las compensaciones anuales en pesos colombianos, la cual sigue la misma codificacion:
 
 ```python
@@ -510,3 +498,10 @@ CASE WHEN Please indicate the currency = "USD" THEN How much additional monetary
 	ELSE What is your annual salary?
 END
 ```
+
+## Fuentes importantes
+[FuzzyWuzzy](https://pypi.org/project/fuzzywuzzy/)  
+Fuzzy string matching like a boss. It uses [Levenshtein Distance](https://en.wikipedia.org/wiki/Levenshtein_distance) to calculate the differences between sequences in a simple-to-use package.
+
+[cities-list/list.txt](https://github.com/FinNLP/cities-list/blob/master/list.txt)  
+Lista de todas las ciudades del mundo.
