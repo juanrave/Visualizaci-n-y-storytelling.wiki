@@ -436,7 +436,7 @@ NA
 
 #### Ciudad
 <details>
- <summary>Corresponde a la columna "What city do you work in?" de la cuenta original, luego de realizar una validación y estandarizan en los nombres.</summary>
+ <summary>Corresponde a la columna "What city do you work in?" de la fuente original, luego de realizar una validación y estandarizan en los nombres.</summary>
 </details>
 
 #### Salario_anual
@@ -464,9 +464,15 @@ NA
 </details>
 
 ## 3. Descripción paso a paso del proceso realizado para la limpieza de los datos
-1. Se procede a estandarizar la columna "What country do you work in?" a través de la librería **dataprep** y la función **clean_country** con la siguiente instrucción:
+1. Se procede a estandarizar la columna **"What country do you work in?"** a través de la librería **dataprep** y la función **clean_country**. Esta librería tiene como objeto calcular la distancia entre los valores registrados en la columna y los nombres de los países, a través de la distancia de [Levenshtein Distance](https://en.wikipedia.org/wiki/Levenshtein_distance). 
+La distancia de Levenshtein, corresponde al mínimo numero de ediciones de un solo caracter para cambiar una palabra en otra. 
 
-<code>clean_country(data, "What country do you work in?", fuzzy_dist=2)</code>
+```python
+!pip install dataprep
+from dataprep.clean import clean_country
+
+clean_country(data, "What country do you work in?", fuzzy_dist=2)</code>
+```
 
 Donde:
 * data : corresponde al dataset
