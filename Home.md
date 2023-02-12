@@ -8,6 +8,13 @@
 
 ##### Naturaleza
 > Fecha
+
+##### Estadísticas
+
+> | Cantidad  |  Valores únicos | Primera encuesta registrada | Ultima encuesta registrada |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | 27935     |  27930| 2021-04-27 11:02:09           | 2023-02-05 23:44:56|
+
 </details>
 
 #### How old are you?
