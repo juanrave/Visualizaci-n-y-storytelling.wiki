@@ -1,4 +1,6 @@
-[![Visualizacion](https://user-images.githubusercontent.com/25982966/218342742-5fa992de-cdd4-4c43-b5c7-eef735e5e217.png)](https://lookerstudio.google.com/reporting/dbc36c4a-f646-482c-8986-96889f4bbf65)   
+[![Visualización](https://user-images.githubusercontent.com/25982966/218342742-5fa992de-cdd4-4c43-b5c7-eef735e5e217.png)](https://lookerstudio.google.com/reporting/dbc36c4a-f646-482c-8986-96889f4bbf65)   
+
+[![Visualización](https://user-images.githubusercontent.com/25982966/218342917-e3c2b099-8799-48c0-8062-5f1ce96f24ce.png)](https://lookerstudio.google.com/reporting/dbc36c4a-f646-482c-8986-96889f4bbf65)   
 [Ver tablero de control](https://lookerstudio.google.com/reporting/dbc36c4a-f646-482c-8986-96889f4bbf65)
 
 ## Documentación del modelo de datos
