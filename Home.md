@@ -1,4 +1,5 @@
-[![Visualizacion](https://user-images.githubusercontent.com/25982966/218177594-1741c71a-5a67-49de-9a7b-375f7ae34d9d.png)](https://lookerstudio.google.com/u/0/reporting/b73f0f98-4130-4e60-a1af-b3c3ae1fd532/page/0QZED)
+[![Visualizacion](https://user-images.githubusercontent.com/25982966/218342742-5fa992de-cdd4-4c43-b5c7-eef735e5e217.png)](https://lookerstudio.google.com/reporting/dbc36c4a-f646-482c-8986-96889f4bbf65)   
+[Ver tablero de control](https://lookerstudio.google.com/reporting/dbc36c4a-f646-482c-8986-96889f4bbf65)
 
 ## Documentación del modelo de datos
 ## 1. Variables en base de datos original
