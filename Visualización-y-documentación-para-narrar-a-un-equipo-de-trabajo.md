@@ -432,39 +432,31 @@ NA
 </details>
 
 ## 2. Variables luego de modeladas
-#### Pais
-<details>
- <summary>Corresponde a la columna "What country do you work in?" de la fuente original, luego de realizar una validación y estandarizan en los nombres.</summary>
-</details>
-
-#### Ciudad
-<details>
- <summary>Corresponde a la columna "What city do you work in?" de la fuente original, luego de realizar una validación y estandarizan en los nombres.</summary>
-</details>
-
-#### Salario_anual
-<details>
- <summary>Corresponde al salario anual del encuestado en pesos colombianos.</summary>
-
-##### Naturaleza
-> Numérico
-</details>
-
-#### Compensaciones
-<details>
- <summary>Corresponde a las compensaciones adicionales que recibe el encuestado como bonos, primas, bonificaciones, etc. en pesos colombianos</summary>
-
-##### Naturaleza
-> Numérico
-</details>
-
-#### Salario_anual_compensaciones
-<details>
- <summary>Corresponde al salario anual + las compensaciones del encuestado en pesos colombianos.</summary>
-
-##### Naturaleza
-> Numérico
-</details>
+> | Nombre de la variable |  Tipo de dato | Descripción | Nombre variable original |
+> |-----------|-----------------|-----------------|--------------------------------|
+> | fecha |  Fecha y hora| Fecha y hora registro encuesta           | Timestamp|
+> | rango_edad | Texto | Rango de edad en el que se encuentra el encuestado           | How old are you?|
+> | industria | Texto | Industria en la cual labora el encuestado| What industry do you work in?|
+> | profesion |  Texto | Profesión del encuestado           | Job title|
+> | contexto_profesion |  Texto | Contexto adicional de la profesión del encuestado | If your job title needs additional context|
+> | salario_anual |  Numero | Salario anual del encuestado           | What is your annual salary?|
+> | compensacion |  Numero | Compensación adicional que recibe el encuestado por su trabajo | How much additional monetary compensation do you get |
+> | tipo_moneda |  Texto | Tipo de moneda en la cual el encuestado recibe su salario           | Please indicate the currency |
+> | otro_tipo_moneda |  Texto | Si el salario se recibe en otro tipo de moneda a los presentes en la encuesta | If "Other," please indicate the currency here: |
+> | contexto_ingresos |  Texto | Corresponde a una descripción adicional de los ingresos del encuestado  | If your income needs additional context |
+> | pais |  Texto | Pais en el que labora el encuestado | What country do you work in?|
+> | estado |  Texto | Estado en el que labora el encuestado si este labora en los Estados Unidos | If you're in the U.S., what state do you work in? |
+> | ciudad |  Texto | Ciudad donde labora el encuestado           | What city do you work in? |
+> | rango_experiencia |  Texto | Rango de anos de experiencia del encuestado           | How many years of professional work experience do you have overall?|
+> | rango_experiencia_campo |  Texto | Corresponde a los anos de experiencia del encuestado en el campo en el que labora | How many years of professional work experience do you have in your field?|
+> | nivel_educacion |  Texto | Ultimo grado de educación completado           | What is your highest level of education completed?|
+> | genero|  Texto | Genero del encuestado | What is your gender?|
+> | raza|  Texto | Raza del encuestado | What is your race?|
+> | Pais_estandarizado |  Texto | Corresponde al nombre del país estandarizado | What country do you work in? |
+> | Ciudad_estandarizada |  Texto | Corresponde al nombre de la ciudad estandarizado | What city do you work in? |
+> | salario_anual_COP |  Numero | Salario anual del encuestado en pesos colombianos | What is your annual salary? |
+> | compensacion_COP |  Numero | Compensaciones adicionales del encuestado en pesos colombianos | How much additional monetary compensation do you get |
+> | salario_compensacion_COP |  Numero | Salario anual + Compensaciones adicionales del encuestado en pesos colombianos | |
 
 ## 3. Descripción paso a paso del proceso realizado para la limpieza de los datos
 1. Se procede a estandarizar la columna **"What country do you work in?"** a través de la librería **dataprep** y la función **clean_country**. Esta librería tiene como objeto calcular la distancia entre los valores registrados en la columna y los nombres de los países, a través de la distancia de [Levenshtein Distance](https://en.wikipedia.org/wiki/Levenshtein_distance). 
