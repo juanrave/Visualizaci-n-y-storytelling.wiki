@@ -2,6 +2,14 @@
 
 ## Documentación del modelo de datos
 ## 1. Variables en base de datos original
+#### Timestamp
+<details>
+ <summary>Fecha y hora en el cual fue registrada la encuesta.</summary>
+
+##### Naturaleza
+> Fecha
+</details>
+
 #### How old are you?
 
 <details>
