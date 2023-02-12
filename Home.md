@@ -468,10 +468,10 @@ NA
 La distancia de Levenshtein, corresponde al mínimo numero de ediciones de un solo caracter para cambiar una palabra en otra. 
 
 ```python
-!pip install dataprep
-from dataprep.clean import clean_country
+> !pip install dataprep
+> from dataprep.clean import clean_country
 
-clean_country(data, "What country do you work in?", fuzzy_dist=2)</code>
+> clean_country(data, "What country do you work in?", fuzzy_dist=2)</code>
 ```
 
 Donde:
