@@ -465,7 +465,7 @@ NA
 
 ## 3. Descripción paso a paso del proceso realizado para la limpieza de los datos
 1. Se procede a estandarizar la columna **"What country do you work in?"** a través de la librería **dataprep** y la función **clean_country**. Esta librería tiene como objeto calcular la distancia entre los valores registrados en la columna y los nombres de los países, a través de la distancia de [Levenshtein Distance](https://en.wikipedia.org/wiki/Levenshtein_distance). 
-La distancia de Levenshtein, corresponde al mínimo numero de ediciones de un solo caracter para cambiar una palabra en otra. 
+La distancia de Levenshtein, corresponde al mínimo numero de ediciones de un solo carácter para cambiar una palabra en otra. 
 
 ```python
 !pip install dataprep
@@ -474,8 +474,8 @@ from dataprep.clean import clean_country
 clean_country(data, "What country do you work in?", fuzzy_dist=2)</code>
 ```
 
-Donde:
-* data : corresponde al dataset
+En donde:
+* data : corresponde a nuestra fuente de datos originales
 * "What country do you work in?" corresponde a la columna dentro del dataset a limpiar, en este caso País
 * fuzzy_dist: distancia de edición máxima
 
@@ -493,13 +493,16 @@ cities = pd.read_table("/content/sample_data/list_cities.txt")
 x = cities.to_string(header=False, index=False, index_names=False).split('\n')
 vals_citites = [','.join(ele.split()) for ele in x]
 
-# recorremos la columna de las ciudades buscando a través de la libreria fuzzywuzzy el nombre de la ciudad a que mejor corresponda.
+# recorremos la columna de las ciudades buscando a través de la libreria fuzzywuzzy el nombre de la ciudad a que mejor corresponda 
+# y agregamos el valor resultando en una lista
 values_clean = []
 for w in data["What city do you work in?"].to_string(header=False):
     values_clean.append(process.extract(w, vals_citites, limit=1))
 ```
 
-3. Se carga el archivo con los datos sobre la herramienta Looker Studio a través de la opción +Add data > Google Sheets > seleccionamos el archivo resultado del paso anterior y lo adicionamos a nuestro tablero.
+Al final del proceso agregaremos la lista resultante como una nueva columna de la fuente de datos.
+
+3. Se procede con la carga del archivo con las 2 nuevas columnas sobre la herramienta Looker Studio a través de la opción +Add data > Google Sheets > seleccionamos el archivo resultado del paso anterior y lo adicionamos a nuestro tablero.
 4. Procedemos a editar cada uno de los campos presentes en nuestra fuente de datos asignando de manera correcta el tipo de datos que contienen. 
 5. Se crea un nuevo campo: salario_anual, el cual contiene en su interior una función para calcular el valor en pesos de los salarios de los encuestados que se encuentran en otras monedas. Se realiza la siguiente implementación:
 
