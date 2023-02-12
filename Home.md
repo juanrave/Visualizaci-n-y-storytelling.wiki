@@ -468,10 +468,10 @@ NA
 La distancia de Levenshtein, corresponde al mínimo numero de ediciones de un solo caracter para cambiar una palabra en otra. 
 
 ```python
-> !pip install dataprep
-> from dataprep.clean import clean_country
+!pip install dataprep
+from dataprep.clean import clean_country
 
-> clean_country(data, "What country do you work in?", fuzzy_dist=2)</code>
+clean_country(data, "What country do you work in?", fuzzy_dist=2)</code>
 ```
 
 Donde:
@@ -479,9 +479,29 @@ Donde:
 * "What country do you work in?" corresponde a la columna dentro del dataset a limpiar, en este caso País
 * fuzzy_dist: distancia de edición máxima
 
-2. Se carga el archivo con los datos sobre la herramienta Looker Studio a traves de la opcion +Add data > Google Sheets > seleccionamos el archivo resultado del paso anterior y lo adicionamos a nuestro tablero.
-3. Procedemos a editar cada uno de los campos presentes en nuestra fuente de datos asignando de manera correcta el tipo de datos que contienen. 
-4. Se crea un nuevo campo: salario_anual_COP, el cual contiene en su interior una función para calcular el valor en pesos de los salarios de los encuestados que se encuentran en otras monedas. Se realiza la siguiente implementación:
+2. La estandarizacion de la columna **"What city do you work in?"** se realiza a través del uso de la libreria FuzzyWuzzy y una lista con todos las ciudades del mundo la cual corresponde a [cities-list/list.txt](https://github.com/FinNLP/cities-list/blob/master/list.txt)  
+
+```python
+!pip install fuzzywuzzy[speedup]
+from fuzzywuzzy import fuzz
+from fuzzywuzzy import process
+
+# cargamos la lista de todas las ciudades del mundo
+cities = pd.read_table("/content/sample_data/list_cities.txt")
+
+# convertimos la lista de ciudades en una cadena de caracteres, separando el nombre de cada ciudad por ','
+x = cities.to_string(header=False, index=False, index_names=False).split('\n')
+vals_citites = [','.join(ele.split()) for ele in x]
+
+# recorremos la columna de las ciudades buscando a través de la libreria fuzzywuzzy el nombre de la ciudad a que mejor corresponda.
+values_clean = []
+for w in data["What city do you work in?"].to_string(header=False):
+    values_clean.append(process.extract(w, vals_citites, limit=1))
+```
+
+3. Se carga el archivo con los datos sobre la herramienta Looker Studio a través de la opción +Add data > Google Sheets > seleccionamos el archivo resultado del paso anterior y lo adicionamos a nuestro tablero.
+4. Procedemos a editar cada uno de los campos presentes en nuestra fuente de datos asignando de manera correcta el tipo de datos que contienen. 
+5. Se crea un nuevo campo: salario_anual, el cual contiene en su interior una función para calcular el valor en pesos de los salarios de los encuestados que se encuentran en otras monedas. Se realiza la siguiente implementación:
 
 ```python
 CASE WHEN Please indicate the currency = "USD" THEN What is your annual salary?* 4777
@@ -500,8 +520,9 @@ CASE WHEN Please indicate the currency = "USD" THEN What is your annual salary?*
 END
 ```
 
-En esta se tiene la TRM del día 10 de febrero de 2023 correspondiente a 4.777 x el respectivo factor de conversión de acuerdo a los valores extraídos manualmente de (valores extraídos manualmente de [Xe Live Exchange Rates](https://www.xe.com/currencyconverter/)) 
-5. Se implementa un nuevo campo para calcular las compensaciones anuales en pesos colombianos, la cual sigue la misma codificacion:
+En esta implementacion, se tiene la TRM del día **10 de febrero de 2023** correspondiente a 4.777, la cual es multiplicada por el respectivo factor de conversión de acuerdo a los valores extraídos manualmente de (valores extraídos manualmente de [Xe Live Exchange Rates](https://www.xe.com/currencyconverter/)) 
+
+6. Se implementa un nuevo campo para calcular las compensaciones anuales en pesos colombianos, la cual sigue la misma codificación del punto anterior:
 
 ```python
 CASE WHEN Please indicate the currency = "USD" THEN How much additional monetary compensation do you get* 4777
@@ -519,10 +540,8 @@ CASE WHEN Please indicate the currency = "USD" THEN How much additional monetary
 	ELSE What is your annual salary?
 END
 ```
+7. Se agrega el campo salario_anual_compensacion, el cual corresponde a la suma de los campos del punto 5 y 6 respectivamente.
 
 ## Fuentes importantes
 [FuzzyWuzzy](https://pypi.org/project/fuzzywuzzy/)  
 Fuzzy string matching like a boss. It uses [Levenshtein Distance](https://en.wikipedia.org/wiki/Levenshtein_distance) to calculate the differences between sequences in a simple-to-use package.
-
-[cities-list/list.txt](https://github.com/FinNLP/cities-list/blob/master/list.txt)  
-Lista de todas las ciudades del mundo.
